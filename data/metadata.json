@@ -1,0 +1,30 @@
+{
+  "label": "DEMO / SYNTHETIC DATA",
+  "seed": 240829,
+  "period": {
+    "start": "2026-07-20",
+    "end": "2026-08-28"
+  },
+  "timezone": "Europe/Moscow",
+  "grain": "one row per 30-minute interval and queue",
+  "rows": 1120,
+  "method": {
+    "forecast": "mean of up to four prior matching weekday/time slots; expected profile fallback",
+    "staffing": "Erlang C, 80% answered within 20 seconds, occupancy cap 85%, shrinkage 25%",
+    "alerts": "staffing gap below Q1 - 1.5×IQR baseline fence"
+  },
+  "quality": {
+    "missing_values": 0,
+    "duplicate_keys": 0,
+    "invalid_ranges": 0,
+    "forecast_mape_last_7_days": 0.1145
+  },
+  "controlled_event": {
+    "period": "2026-08-24 to 2026-08-28, weekdays 11:00–13:30",
+    "cause": "23% demand uplift plus two same-day absences",
+    "affected_rows": 30,
+    "detected_rows": 24,
+    "iqr_lower_fence": -4.0
+  },
+  "trust_tier": "verified synthetic demo"
+}
